@@ -1,3 +1,5 @@
+import texts from "../config/texts.json";
+
 export default function HistoryPage() {
-  return <h1 className="text-3xl font-bold">Pressupostos en curs</h1>
+  return <h1 className="text-3xl font-bold">{texts.history.title}</h1>;
 }
