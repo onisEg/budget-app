@@ -2,13 +2,14 @@ import { NavLink, Route, Routes } from "react-router";
 import HistoryPage from "./pages/HistoryPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
+import texts from "./config/texts.json";
 
 export default function App() {
   return (
     <div className="mx-auto max-w-5xl p-4">
-      <nav aria-label="Navegació principal" className="flex gap-6">
-        <NavLink to="/">Nou pressupost</NavLink>
-        <NavLink to="/history">Històric</NavLink>
+      <nav aria-label={texts.navigation.label} className="flex gap-6">
+        <NavLink to="/">{texts.navigation.home}</NavLink>
+        <NavLink to="/history">{texts.navigation.history}</NavLink>
       </nav>
       <main className="py-8">
         <Routes>
