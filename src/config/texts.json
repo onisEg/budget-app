@@ -1,0 +1,18 @@
+{
+  "appName": "Budget",
+  "navigation": {
+    "label": "Main navigation",
+    "home": "New budget",
+    "history": "History"
+  },
+  "home": {
+    "title": "Get the best quality"
+  },
+  "history": {
+    "title": "Budget history"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "backHome": "Back to home"
+  }
+}
