@@ -1,0 +1,29 @@
+{
+  "currency": "€",
+  "services": [
+    {
+      "id": "seo",
+      "name": "SEO",
+      "description": "Improve your ranking in search engines",
+      "price": 300
+    },
+    {
+      "id": "ads",
+      "name": "Ads",
+      "description": "Advertising campaigns on social media and search engines",
+      "price": 400
+    },
+    {
+      "id": "web",
+      "name": "Web",
+      "description": "Custom responsive website",
+      "price": 500
+    }
+  ],
+  "webPricing": {
+    "pricePerPage": 30,
+    "pricePerLanguage": 30,
+    "minPages": 1,
+    "minLanguages": 1
+  }
+}
