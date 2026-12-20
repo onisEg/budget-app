@@ -2,9 +2,10 @@ import ServiceCard from "../components/ServiceCard";
 import { SERVICES } from "../config/services";
 import texts from "../config/texts.json";
 import { useBudgetCalculator } from "../hooks/useBudgetCalculator";
+import BudgetSummary from "../components/BudgetSummary";
 
 export default function HomePage() {
-  const { selectedIds, total, toggleService } = useBudgetCalculator();
+  const { selectedIds, total, toggleService,lines } = useBudgetCalculator();
 
   return (
     <>
@@ -21,7 +22,7 @@ export default function HomePage() {
         ))}
       </ul>
 
-      <p className="mt-8 text-2xl font-bold">Total: {total} €</p>
+      <BudgetSummary lines={lines} total={total} />
     </>
   );
 }
