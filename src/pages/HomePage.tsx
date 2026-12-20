@@ -1,11 +1,12 @@
 import ServiceCard from "../components/ServiceCard";
-import { SERVICES } from "../config/services";
+import { SERVICES, WEB_PRICING } from "../config/services";
 import texts from "../config/texts.json";
 import { useBudgetCalculator } from "../hooks/useBudgetCalculator";
 import BudgetSummary from "../components/BudgetSummary";
+import NumberStepper from "../components/NumberStepper";
 
 export default function HomePage() {
-  const { selectedIds, total, toggleService,lines } = useBudgetCalculator();
+  const { selectedIds, webOptions, lines, total, toggleService, updateWebOption } = useBudgetCalculator();
 
   return (
     <>
@@ -18,10 +19,28 @@ export default function HomePage() {
             service={service}
             checked={selectedIds.includes(service.id)}
             onToggle={toggleService}
-          />
+          >
+            {service.id === "web" && (
+              <div className="flex flex-col gap-3 md:ml-auto md:w-80">
+                <NumberStepper
+                  id="web-pages"
+                  label={texts.webOptions.pages}
+                  value={webOptions.pages}
+                  min={WEB_PRICING.minPages}
+                  onChange={(value) => updateWebOption("pages", value)}
+                />
+                <NumberStepper
+                  id="web-languages"
+                  label={texts.webOptions.languages}
+                  value={webOptions.languages}
+                  min={WEB_PRICING.minLanguages}
+                  onChange={(value) => updateWebOption("languages", value)}
+                />
+              </div>
+            )}
+          </ServiceCard>
         ))}
       </ul>
-
       <BudgetSummary lines={lines} total={total} />
     </>
   );

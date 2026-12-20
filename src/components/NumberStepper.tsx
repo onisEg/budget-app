@@ -1,20 +1,20 @@
-import texts from '../config/texts.json'
+import texts from "../config/texts.json";
 
 interface NumberStepperProps {
-  id: string
-  label: string
-  value: number
-  min: number
-  onChange: (value: number) => void
+  id: string;
+  label: string;
+  value: number;
+  min: number;
+  onChange: (value: number) => void;
 }
 
 export default function NumberStepper({ id, label, value, min, onChange }: NumberStepperProps) {
   function update(next: number) {
-    onChange(Number.isNaN(next) ? min : Math.max(min, Math.floor(next)))
+    onChange(Number.isNaN(next) ? min : Math.max(min, Math.floor(next)));
   }
 
   const buttonClass =
-    'size-8 rounded-full border border-gray-400 font-bold hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40'
+    "size-8 rounded-full border border-gray-400 font-bold hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40";
 
   return (
     <div className="flex items-center justify-between gap-4">
@@ -24,7 +24,6 @@ export default function NumberStepper({ id, label, value, min, onChange }: Numbe
       <div className="flex items-center gap-2">
         <button
           type="button"
-          className={buttonClass}
           onClick={() => update(value - 1)}
           disabled={value <= min}
           aria-label={`${texts.webOptions.decrease} ${label}`}
@@ -50,5 +49,5 @@ export default function NumberStepper({ id, label, value, min, onChange }: Numbe
         </button>
       </div>
     </div>
-  )
+  );
 }
