@@ -14,5 +14,21 @@
   "notFound": {
     "title": "Page not found",
     "backHome": "Back to home"
+  },
+  "services": {
+    "title": "Services",
+    "add": "Add",
+    "added": "Added"
+  },
+  "webOptions": {
+    "pages": "Number of pages",
+    "languages": "Number of languages",
+    "increase": "Increase",
+    "decrease": "Decrease"
+  },
+  "summary": {
+    "title": "Your budget",
+    "empty": "Select at least one service to see the price.",
+    "total": "Estimated price"
   }
 }
