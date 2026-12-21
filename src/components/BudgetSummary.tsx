@@ -1,12 +1,6 @@
 import { CURRENCY } from "../config/services";
 import texts from "../config/texts.json";
-import type { ServiceId } from "../types/budget";
-
-interface BudgetLine {
-  id: ServiceId;
-  name: string;
-  price: number;
-}
+import type { BudgetLine } from "../types/budget";
 
 interface BudgetSummaryProps {
   lines: BudgetLine[];
