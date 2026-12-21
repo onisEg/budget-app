@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import texts from "../config/texts.json";
 import type { Client } from "../types/budget";
 import { validateClient, type ClientErrors } from "../utils/validation";
@@ -20,6 +20,7 @@ export default function ClientForm({ hasServices, onSubmit }: ClientFormProps) {
   const [client, setClient] = useState<Client>(EMPTY_CLIENT);
   const [errors, setErrors] = useState<ClientErrors>({});
   const [formError, setFormError] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,6 +28,11 @@ export default function ClientForm({ hasServices, onSubmit }: ClientFormProps) {
     const newErrors = validateClient(client);
     setErrors(newErrors);
     setFormError(hasServices ? "" : texts.form.errors.noServices);
+
+    const firstInvalidField = FIELDS.find((field) => newErrors[field.key]);
+    if (firstInvalidField) {
+      formRef.current?.querySelector<HTMLInputElement>(`#client-${firstInvalidField.key}`)?.focus();
+    }
 
     if (!hasServices || Object.keys(newErrors).length > 0) {
       return;
@@ -37,7 +43,7 @@ export default function ClientForm({ hasServices, onSubmit }: ClientFormProps) {
   }
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="mt-8 rounded-2xl bg-white p-5 shadow-md">
+    <form ref={formRef} noValidate onSubmit={handleSubmit} className="mt-8 rounded-2xl bg-white p-5 shadow-md">
       <h2 className="text-xl font-bold">{texts.form.title}</h2>
 
       <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-start">
