@@ -1,0 +1,223 @@
+<span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;,&quot;interactiveEditing&quot;:false}"></span>
+				<h1 id="budget-digital-services-quote-generator">Budget: digital services quote generator</h1>
+<p>Web app that lets potential clients build a quote for digital services (SEO, Ads and Web), see a detailed price while they choose, and save, find and share their budgets.</p>
+<p><strong>Live demo:</strong> <a href="https://budget-app-zad7.vercel.app">https://budget-app-zad7.vercel.app</a>
+<strong>Kanban board:</strong> <a href="https://trello.com/b/AWXhPYGz/budget">https://trello.com/b/AWXhPYGz/budget</a></p>
+<p><img src="file:///d:\OneDrive\projects\It activa academy\Frontend 2025-2026\projects\budget-app\docs\screenshot.png" alt="Budget app screenshot"></p>
+<h2 id="features">Features</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Select one or more services and see the total update instantly</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Configure the Web service with pages and languages</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Price breakdown for each selected service</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Client form with validation and clear error messages</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Each budget gets a unique ID and its own detail page</td>
+</tr>
+<tr>
+<td>2</td>
+<td>History saved in the browser, with links to each budget</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Search by client name, ignoring upper case and accents</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Filter by service and sort by date, amount or name</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Share link that opens the full budget on any device</td>
+</tr>
+<tr>
+<td>3</td>
+<td>PDF export without buttons or navigation</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ux-and-accessibility-improvements">UX and accessibility improvements</h3>
+<ul>
+<li>Price breakdown, not only the total</li>
+<li>Empty states and &quot;not found&quot; pages with a way back</li>
+<li>Error messages next to each field, linked with <code>aria-describedby</code></li>
+<li>Total and search results announced to screen readers (<code>role=&quot;status&quot;</code>)</li>
+<li>Selected services shown with a border <strong>and</strong> a text change, not by colour alone</li>
+<li>Full keyboard navigation and semantic HTML (<code>nav</code>, <code>main</code>, <code>article</code>, <code>dl</code>, <code>time</code>)</li>
+<li>Mobile first, with breakpoints at <code>md</code> (768px) and <code>lg</code> (1024px)</li>
+</ul>
+<h2 id="pricing-rules">Pricing rules</h2>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SEO</td>
+<td>300 €</td>
+</tr>
+<tr>
+<td>Ads</td>
+<td>400 €</td>
+</tr>
+<tr>
+<td>Web</td>
+<td>500 € + (pages + languages) × 30 €</td>
+</tr>
+</tbody>
+</table>
+<p>Prices and all UI texts live in <a href="src/config/services.json"><code>src/config/services.json</code></a> and <a href="src/config/texts.json"><code>src/config/texts.json</code></a>, so they can change without touching the code.</p>
+<h2 id="tech-stack">Tech stack</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>React 19 + TypeScript</td>
+<td>Components and type safety</td>
+</tr>
+<tr>
+<td>Vite</td>
+<td>Fast development server and build</td>
+</tr>
+<tr>
+<td>Tailwind CSS 4</td>
+<td>Mobile-first, responsive styles</td>
+</tr>
+<tr>
+<td>React Router 7</td>
+<td>Pages and a unique URL for each budget</td>
+</tr>
+<tr>
+<td>Vitest + Testing Library</td>
+<td>Unit, component and integration tests</td>
+</tr>
+<tr>
+<td>Vercel</td>
+<td>Automatic deployment from <code>main</code></td>
+</tr>
+</tbody>
+</table>
+<p>No backend, HTTP client or PDF library is needed: budgets are stored in <code>localStorage</code>, as the briefing allows for the MVP, and the PDF uses the browser's print dialog.</p>
+<h2 id="getting-started">Getting started</h2>
+<p>Requires Node.js 20.19 or later.</p>
+<pre><code class="language-bash">git <span class="hljs-built_in">clone</span> https://github.com/onisEg/budget-app.git
+<span class="hljs-built_in">cd</span> budget-app
+npm install
+npm run dev
+</code></pre>
+<p>Then open <a href="http://localhost:5173">http://localhost:5173</a>.</p>
+<h2 id="scripts">Scripts</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm run dev</code></td>
+<td>Start the development server</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Check types and build for production</td>
+</tr>
+<tr>
+<td><code>npm run lint</code></td>
+<td>Check code quality</td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>Run all tests once</td>
+</tr>
+<tr>
+<td><code>npm run test:watch</code></td>
+<td>Run tests on every change</td>
+</tr>
+<tr>
+<td><code>npm run test:coverage</code></td>
+<td>Run tests with a coverage report</td>
+</tr>
+</tbody>
+</table>
+<h2 id="project-structure">Project structure</h2>
+<pre><code class="language-text">docs/              Briefing, analysis, user stories, diagrams, client questions
+features/          Gherkin scenarios
+src/
+  components/      Reusable UI components
+  config/          Prices, services and UI texts (JSON)
+  hooks/           Custom hooks with page state and logic
+  pages/           One component per route
+  services/        localStorage access
+  test/            Tests and test setup
+  types/           TypeScript types
+  utils/           Pure functions: pricing, validation, filters, share links
+</code></pre>
+<h3 id="how-the-code-is-organised">How the code is organised</h3>
+<pre><code class="language-text">config (JSON) → utils (pure functions) → hooks (state) → pages → components (display)
+                                   services (storage) ↗
+</code></pre>
+<ul>
+<li><strong>utils</strong> have no React code, so they are easy to test and reuse.</li>
+<li><strong>hooks</strong> keep state and logic out of the components.</li>
+<li><strong>components</strong> receive data through props and only display it.</li>
+<li><strong>services</strong> are the only place that talks to storage, so a backend could replace <code>localStorage</code> by changing one file.</li>
+</ul>
+<h2 id="testing">Testing</h2>
+<ul>
+<li>51 tests across unit, component and integration levels.</li>
+<li>Scenarios are written in Gherkin in <a href="features"><code>features/</code></a> and each one maps to tests.</li>
+<li>The price calculation was built with TDD: the tests were committed before the code.</li>
+</ul>
+<pre><code class="language-bash">npm run <span class="hljs-built_in">test</span>:coverage
+</code></pre>
+<h2 id="git-workflow">Git workflow</h2>
+<p>Git Flow with pull requests:</p>
+<ul>
+<li><code>main</code>: released versions, deployed to Vercel</li>
+<li><code>develop</code>: integration branch</li>
+<li><code>feature/*</code>, <code>docs/*</code>, <code>chore/*</code>: one branch per task, merged into <code>develop</code> through a pull request</li>
+<li>Releases are pull requests from <code>develop</code> to <code>main</code></li>
+</ul>
+<h2 id="documentation">Documentation</h2>
+<ul>
+<li><a href="docs/annex-1-projecte-2-briefing.html">Briefing (Annex 1)</a></li>
+<li><a href="docs/01-requirements-analysis.html">Requirements analysis</a></li>
+<li><a href="docs/02-user-stories.html">User stories</a></li>
+<li><a href="docs/03-diagrams.html">Diagrams: user flow, data model, architecture</a></li>
+<li><a href="docs/client-questions.html">Questions for the client</a></li>
+</ul>
+<h2 id="known-limitations">Known limitations</h2>
+<ul>
+<li>Budgets are saved per browser, so the history is not shared between devices.</li>
+<li>Share links contain the client's details in the URL.</li>
+<li>A backend with a database would solve both; the storage service is ready to be replaced.</li>
+</ul>
