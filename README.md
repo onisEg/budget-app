@@ -133,6 +133,7 @@ Git Flow with pull requests:
 - [User stories](docs/02-user-stories.md)
 - [Diagrams: user flow, data model, architecture](docs/03-diagrams.md)
 - [Questions for the client](docs/client-questions.md)
+- [Technical report](docs/technical-report.md)
 
 ## Known limitations
 
