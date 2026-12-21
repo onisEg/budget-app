@@ -9,7 +9,20 @@
     "title": "Get the best quality"
   },
   "history": {
-    "title": "Budget history"
+    "title": "Budget history",
+    "services": "Services",
+    "total": "Total",
+    "empty": "No budgets yet.",
+    "createFirst": "Create your first budget",
+    "search": "Search by client name",
+    "filterLabel": "Service",
+    "allServices": "All services",
+    "sortLabel": "Sort by",
+    "sortOptions": { "date": "Date", "amount": "Amount", "name": "Name" },
+    "orderLabel": "Order",
+    "orderOptions": { "desc": "Descending", "asc": "Ascending" },
+    "resultsCount": "budgets found",
+    "noResults": "No budgets match your search."
   },
   "notFound": {
     "title": "Page not found",
