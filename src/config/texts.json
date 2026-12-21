@@ -9,7 +9,11 @@
     "title": "Get the best quality"
   },
   "history": {
-    "title": "Budget history"
+    "title": "Budget history",
+    "services": "Services",
+    "total": "Total",
+    "empty": "No budgets yet.",
+    "createFirst": "Create your first budget"
   },
   "notFound": {
     "title": "Page not found",
