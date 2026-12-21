@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen,within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import texts from "../config/texts.json";
@@ -69,5 +69,19 @@ describe("Home page budget calculator", () => {
     await userEvent.click(screen.getByRole("button", { name: texts.form.submit }));
 
     expect(screen.getByLabelText(texts.form.phone)).toHaveFocus();
+  });
+  it("opens and closes the help for the number of pages", async () => {
+    renderHomePage();
+
+    await userEvent.click(screen.getByRole("checkbox", { name: /web/i }));
+    await userEvent.click(screen.getByRole("button", { name: `${texts.help.open}: ${texts.webOptions.pages}` }));
+
+    const dialog = screen.getByRole("dialog", { name: texts.webOptions.pages, hidden: true });
+    expect(dialog).toHaveAttribute("open");
+    expect(dialog).toHaveTextContent("30 €");
+
+    await userEvent.click(within(dialog).getByRole("button", { name: texts.help.close }));
+
+    expect(dialog).not.toHaveAttribute("open");
   });
 });

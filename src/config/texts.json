@@ -74,5 +74,11 @@
     "copyError": "Could not copy the link. Copy it from here:",
     "pdf": "Download PDF"
   },
-  "loading": "Loading…"
+  "loading": "Loading…",
+  "help": {
+    "open": "More information",
+    "close": "Close",
+    "pages": "Add the number of pages your website will have. Each page costs {price} €.",
+    "languages": "Add the number of languages your website will have. Each language costs {price} €."
+  }
 }
