@@ -1,5 +1,7 @@
+@import "@fontsource-variable/montserrat";
 @import 'tailwindcss';
 
 @theme {
   --color-brand: #1f7a55;
+  --font-sans: "Montserrat Variable", ui-sans-serif, system-ui, sans-serif;
 }

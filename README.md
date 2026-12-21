@@ -35,6 +35,7 @@ Web app that lets potential clients build a quote for digital services (SEO, Ads
 - Focus moves to the first invalid field after submitting the form
 - Help dialogs that close with Escape and return the focus to their button
 - Secondary pages are lazy loaded, so the first page loads faster
+- Layout based on the mockups: hero, prices aligned in one column, and the history below the form
 
 ## Pricing rules
 

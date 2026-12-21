@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router";
 import BudgetCard from "../components/BudgetCard";
 import { SERVICES } from "../config/services";
 import texts from "../config/texts.json";
@@ -31,21 +30,20 @@ export default function HistoryPage() {
 
   if (budgets.length === 0) {
     return (
-      <>
-        <h1 className="text-3xl font-bold">{texts.history.title}</h1>
-        <p className="mt-4 text-gray-600">
-          {texts.history.empty}{" "}
-          <Link to="/" className="text-brand underline">
-            {texts.history.createFirst}
-          </Link>
-        </p>
-      </>
+      <section aria-labelledby="history-title">
+        <h2 id="history-title" className="text-2xl font-bold">
+          {texts.history.title}
+        </h2>
+        <p className="mt-4 text-gray-600">{texts.history.empty}</p>
+      </section>
     );
   }
 
   return (
     <>
-      <h1 className="text-3xl font-bold">{texts.history.title}</h1>
+      <h2 id="history-title" className="text-2xl font-bold">
+        {texts.history.title}
+      </h2>
 
       <div className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         <label className={LABEL_CLASS}>
