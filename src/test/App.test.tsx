@@ -27,11 +27,6 @@ describe("App navigation", () => {
     expect(await screen.findByRole("heading", { name: texts.history.title })).toBeInTheDocument();
   });
 
-  it("shows the not found page for an unknown path", () => {
-    renderAt("/unknown");
-
-    expect(screen.getByRole("heading", { name: texts.notFound.title })).toBeInTheDocument();
-  });
   it("creates a budget and opens its detail page", async () => {
     renderAt("/");
 
@@ -41,7 +36,12 @@ describe("App navigation", () => {
     await userEvent.type(screen.getByLabelText(texts.form.email), "ona.costa@gmail.com");
     await userEvent.click(screen.getByRole("button", { name: texts.form.submit }));
 
-    expect(screen.getByRole("heading", { name: texts.detail.title })).toBeInTheDocument();
-    expect(screen.getByText("Ona Costa")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: texts.detail.title })).toBeInTheDocument();
+    expect(await screen.findByText("Ona Costa")).toBeInTheDocument();
+  });
+  it("shows the not found page for an unknown path", async () => {
+    renderAt("/unknown");
+
+    expect(await screen.findByRole("heading", { name: texts.notFound.title })).toBeInTheDocument();
   });
 });
