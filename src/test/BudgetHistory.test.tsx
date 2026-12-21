@@ -3,10 +3,10 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it } from "vitest";
 import texts from "../config/texts.json";
-import HistoryPage from "../pages/HistoryPage";
 import { saveBudget } from "../services/budgetStorage";
 import type { BudgetLine, Client } from "../types/budget";
 import { createBudget } from "../utils/createBudget";
+import BudgetHistory from "../components/BudgetHistory";
 
 function saveTestBudget(name: string, lines: BudgetLine[]) {
   const client: Client = { name, phone: "666 666 666", email: "test@example.com" };
@@ -16,13 +16,13 @@ function saveTestBudget(name: string, lines: BudgetLine[]) {
 function renderHistoryPage() {
   render(
     <MemoryRouter>
-      <HistoryPage />
+      <BudgetHistory />
     </MemoryRouter>,
   );
 }
 
 function cardNames() {
-  return screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent);
+  return screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
 }
 
 describe("History page", () => {
@@ -34,7 +34,6 @@ describe("History page", () => {
     renderHistoryPage();
 
     expect(screen.getByText(texts.history.empty)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: texts.history.createFirst })).toBeInTheDocument();
   });
 
   describe("with saved budgets", () => {

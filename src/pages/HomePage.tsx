@@ -9,6 +9,8 @@ import { saveBudget } from "../services/budgetStorage";
 import { createBudget } from "../utils/createBudget";
 import type { Client } from "../types/budget";
 import { useNavigate } from "react-router";
+import Hero from "../components/Hero";
+import BudgetHistory from "../components/BudgetHistory";
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -21,7 +23,7 @@ export default function HomePage() {
   }
   return (
     <>
-      <h1 className="text-3xl font-bold">{texts.home.title}</h1>
+      <Hero />
 
       <ul className="mt-8 flex flex-col gap-4">
         {SERVICES.map((service) => (
@@ -56,6 +58,8 @@ export default function HomePage() {
       </ul>
       <BudgetSummary lines={lines} total={total} />
       <ClientForm hasServices={selectedIds.length > 0} onSubmit={handleRequest} />
+      <hr className="my-12 border-t-2 border-dashed border-gray-300" />
+      <BudgetHistory />
     </>
   );
 }

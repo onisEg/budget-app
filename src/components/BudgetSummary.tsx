@@ -9,13 +9,13 @@ interface BudgetSummaryProps {
 
 export default function BudgetSummary({ lines, total }: BudgetSummaryProps) {
   return (
-    <section className="mt-8 rounded-2xl bg-gray-50 p-5">
-      <h2 className="text-xl font-bold">{texts.summary.title}</h2>
+    <section className="mt-8 md:ml-auto md:w-96">
+      <h2 className="sr-only">{texts.summary.title}</h2>
 
       {lines.length === 0 ? (
-        <p className="mt-2 text-gray-600">{texts.summary.empty}</p>
+        <p className="text-right text-sm text-gray-600">{texts.summary.empty}</p>
       ) : (
-        <ul className="mt-3">
+        <ul className="flex flex-col gap-1 text-sm text-gray-700">
           {lines.map((line) => (
             <li key={line.id} className="flex justify-between">
               <span>{line.name}</span>
@@ -27,10 +27,10 @@ export default function BudgetSummary({ lines, total }: BudgetSummaryProps) {
         </ul>
       )}
 
-      <p role="status" className="mt-4 flex justify-between border-t pt-4 text-2xl font-bold">
-        <span>{texts.summary.total}</span>
-        <span>
-          {total} {CURRENCY}
+      <p role="status" className="mt-3 flex items-baseline justify-between gap-4 border-t border-gray-200 pt-3">
+        <span className="text-lg font-bold">{texts.summary.total}</span>
+        <span className="text-4xl font-extrabold">
+          {total} <span className="text-lg">{CURRENCY}</span>
         </span>
       </p>
     </section>
