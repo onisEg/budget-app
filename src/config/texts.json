@@ -30,5 +30,18 @@
     "title": "Your budget",
     "empty": "Select at least one service to see the price.",
     "total": "Estimated price"
+  },
+  "form": {
+    "title": "Request a budget",
+    "name": "Full name",
+    "phone": "Phone",
+    "email": "Email",
+    "submit": "Request budget",
+    "errors": {
+      "nameRequired": "Enter your full name.",
+      "phoneInvalid": "Enter a valid phone number (at least 9 digits).",
+      "emailInvalid": "Enter a valid email address.",
+      "noServices": "Select at least one service."
+    }
   }
 }
