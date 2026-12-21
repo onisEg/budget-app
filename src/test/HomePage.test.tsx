@@ -3,16 +3,25 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import texts from "../config/texts.json";
 import HomePage from "../pages/HomePage";
+import { MemoryRouter } from "react-router";
+
+function renderHomePage() {
+  render(
+    <MemoryRouter>
+      <HomePage />
+    </MemoryRouter>,
+  );
+}
 
 describe("Home page budget calculator", () => {
   it("starts with a total of 0 €", () => {
-    render(<HomePage />);
+    renderHomePage();
 
     expect(screen.getByRole("status")).toHaveTextContent("0 €");
   });
 
   it("adds the price of a selected service", async () => {
-    render(<HomePage />);
+    renderHomePage();
 
     await userEvent.click(screen.getByRole("checkbox", { name: /seo/i }));
 
@@ -20,7 +29,7 @@ describe("Home page budget calculator", () => {
   });
 
   it("shows the Web options only when Web is selected", async () => {
-    render(<HomePage />);
+    renderHomePage();
 
     expect(screen.queryByLabelText(texts.webOptions.pages)).not.toBeInTheDocument();
 
@@ -30,7 +39,7 @@ describe("Home page budget calculator", () => {
   });
 
   it("updates the total when a page is added", async () => {
-    render(<HomePage />);
+    renderHomePage();
 
     await userEvent.click(screen.getByRole("checkbox", { name: /web/i }));
     await userEvent.click(screen.getByRole("button", { name: /increase number of pages/i }));
@@ -39,7 +48,7 @@ describe("Home page budget calculator", () => {
   });
 
   it("does not allow fewer pages than the minimum", async () => {
-    render(<HomePage />);
+    renderHomePage();
 
     await userEvent.click(screen.getByRole("checkbox", { name: /web/i }));
 

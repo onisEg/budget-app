@@ -43,5 +43,16 @@
       "emailInvalid": "Enter a valid email address.",
       "noServices": "Select at least one service."
     }
+  },
+  "detail": {
+    "title": "Budget",
+    "date": "Date",
+    "client": "Client details",
+    "webOptions": "Web options",
+    "pages": "pages",
+    "languages": "languages",
+    "notFoundTitle": "Budget not found",
+    "notFoundText": "This budget does not exist or was created on another device.",
+    "backHome": "Create a new budget"
   }
 }
