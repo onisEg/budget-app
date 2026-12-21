@@ -1,11 +1,14 @@
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import BudgetSummary from "../components/BudgetSummary";
 import texts from "../config/texts.json";
 import { getBudgetById } from "../services/budgetStorage";
+import { parseSharedBudget, SHARE_PARAM } from "../utils/shareLink";
+import ShareActions from "../components/ShareActions";
 
 export default function BudgetDetailPage() {
-  const { id } = useParams();
-  const budget = id ? getBudgetById(id) : undefined;
+    const { id } = useParams();
+    const [searchParams]=useSearchParams();
+  const budget = (id ? getBudgetById(id) : undefined) ?? parseSharedBudget(searchParams.get(SHARE_PARAM));
 
   if (!budget) {
     return (
@@ -48,6 +51,7 @@ export default function BudgetDetailPage() {
       )}
 
       <BudgetSummary lines={budget.lines} total={budget.total} />
+      <ShareActions budget={budget} />
     </article>
   );
 }
