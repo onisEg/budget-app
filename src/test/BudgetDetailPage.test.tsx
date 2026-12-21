@@ -75,4 +75,9 @@ describe("Budget detail page", () => {
     expect(await screen.findByText(texts.share.copyError)).toBeInTheDocument();
     expect(screen.getByDisplayValue(/\/budget\/abc-123/)).toBeInTheDocument();
   });
+      it("shows an error for a damaged link", () => {
+        renderDetail(`/budget/${BUDGET.id}?data=%7B%22id`);
+
+        expect(screen.getByRole("heading", { name: texts.detail.notFoundTitle })).toBeInTheDocument();
+      });
 });
