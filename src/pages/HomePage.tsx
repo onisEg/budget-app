@@ -4,10 +4,19 @@ import texts from "../config/texts.json";
 import { useBudgetCalculator } from "../hooks/useBudgetCalculator";
 import BudgetSummary from "../components/BudgetSummary";
 import NumberStepper from "../components/NumberStepper";
+import ClientForm from "../components/ClientForm";
+import { saveBudget } from "../services/budgetStorage";
+import { createBudget } from "../utils/createBudget";
+import type { Client } from "../types/budget";
 
 export default function HomePage() {
   const { selectedIds, webOptions, lines, total, toggleService, updateWebOption } = useBudgetCalculator();
 
+  function handleRequest(client: Client) {
+    const budget = createBudget(client, lines, selectedIds.includes("web") ? webOptions : null);
+    saveBudget(budget);
+    console.log(budget);
+  }
   return (
     <>
       <h1 className="text-3xl font-bold">{texts.home.title}</h1>
@@ -42,6 +51,7 @@ export default function HomePage() {
         ))}
       </ul>
       <BudgetSummary lines={lines} total={total} />
+      <ClientForm hasServices={selectedIds.length > 0} onSubmit={handleRequest} />
     </>
   );
 }
