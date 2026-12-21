@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ServiceId } from '../types/budget'
-import { calculateServicePrice, calculateTotal } from './pricing'
+import { calculateServicePrice, calculateTotal } from '../utils/pricing'
 
 const DEFAULT_WEB_OPTIONS = { pages: 1, languages: 1 }
 
