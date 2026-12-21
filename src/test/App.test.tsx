@@ -20,11 +20,10 @@ describe("App navigation", () => {
     expect(screen.getByRole("heading", { name: texts.home.title })).toBeInTheDocument();
   });
 
-  it("opens the history from the menu", async () => {
+  it("shows the budget history below the form", () => {
     renderAt("/");
 
-    await userEvent.click(screen.getByRole("link", { name: texts.navigation.history }));
-    expect(await screen.findByRole("heading", { name: texts.history.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: texts.history.title })).toBeInTheDocument();
   });
 
   it("creates a budget and opens its detail page", async () => {
