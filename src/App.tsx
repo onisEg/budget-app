@@ -11,6 +11,7 @@ export default function App() {
       <nav aria-label={texts.navigation.label} className="flex gap-6">
         <NavLink to="/">{texts.navigation.home}</NavLink>
         <NavLink to="/history">{texts.navigation.history}</NavLink>
+        <nav aria-label={texts.navigation.label} className="flex gap-6 print:hidden"></nav>
       </nav>
       <main className="py-8">
         <Routes>

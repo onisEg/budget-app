@@ -67,5 +67,11 @@
     "notFoundTitle": "Budget not found",
     "notFoundText": "This budget does not exist or was created on another device.",
     "backHome": "Create a new budget"
+  },
+  "share": {
+    "copy": "Copy share link",
+    "copied": "Link copied to the clipboard.",
+    "copyError": "Could not copy the link. Copy it from here:",
+    "pdf": "Download PDF"
   }
 }
