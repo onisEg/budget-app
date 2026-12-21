@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { NavLink, Route, Routes } from "react-router";
+import { Link, NavLink, Route, Routes } from "react-router";
 import texts from "./config/texts.json";
 import HomePage from "./pages/HomePage";
 
@@ -10,10 +10,18 @@ const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 export default function App() {
   return (
     <div className="mx-auto max-w-5xl p-4">
-      <nav aria-label={texts.navigation.label} className="flex gap-6 print:hidden">
-        <NavLink to="/">{texts.navigation.home}</NavLink>
-        <NavLink to="/history">{texts.navigation.history}</NavLink>
-      </nav>
+      <header className="flex items-center justify-between py-2 print:hidden">
+        <Link to="/" className="flex items-center gap-2 text-sm font-bold">
+          <span aria-hidden="true" className="grid size-8 place-items-center rounded-lg bg-brand text-white">
+            B
+          </span>
+          {texts.appName}
+        </Link>
+        <nav aria-label={texts.navigation.label} className="flex gap-4 text-sm">
+          <NavLink to="/">{texts.navigation.home}</NavLink>
+          <NavLink to="/history">{texts.navigation.history}</NavLink>
+        </nav>
+      </header>
       <main className="py-8">
         <Suspense fallback={<p role="status">{texts.loading}</p>}>
           <Routes>

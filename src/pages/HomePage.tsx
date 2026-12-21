@@ -9,6 +9,7 @@ import { saveBudget } from "../services/budgetStorage";
 import { createBudget } from "../utils/createBudget";
 import type { Client } from "../types/budget";
 import { useNavigate } from "react-router";
+import Hero from "../components/Hero";
 
 export default function HomePage() {
   const navigate = useNavigate();
@@ -21,7 +22,7 @@ export default function HomePage() {
   }
   return (
     <>
-      <h1 className="text-3xl font-bold">{texts.home.title}</h1>
+      <Hero />
 
       <ul className="mt-8 flex flex-col gap-4">
         {SERVICES.map((service) => (
