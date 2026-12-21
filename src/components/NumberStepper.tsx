@@ -1,4 +1,5 @@
 import texts from "../config/texts.json";
+import HelpButton from "./HelpButton";
 
 interface NumberStepperProps {
   id: string;
@@ -6,9 +7,10 @@ interface NumberStepperProps {
   value: number;
   min: number;
   onChange: (value: number) => void;
+  helpText?: string;
 }
 
-export default function NumberStepper({ id, label, value, min, onChange }: NumberStepperProps) {
+export default function NumberStepper({ id, label, value, min, onChange, helpText }: NumberStepperProps) {
   function update(next: number) {
     onChange(Number.isNaN(next) ? min : Math.max(min, Math.floor(next)));
   }
@@ -18,9 +20,12 @@ export default function NumberStepper({ id, label, value, min, onChange }: Numbe
 
   return (
     <div className="flex items-center justify-between gap-4">
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
-      </label>
+      <div className="flex items-center gap-2">
+        <label htmlFor={id} className="text-sm font-medium">
+          {label}fd
+        </label>
+        {helpText && <HelpButton title={label} description={helpText} />}
+      </div>
       <div className="flex items-center gap-2">
         <button
           type="button"
