@@ -73,5 +73,6 @@
     "copied": "Link copied to the clipboard.",
     "copyError": "Could not copy the link. Copy it from here:",
     "pdf": "Download PDF"
-  }
+  },
+  "loading": "Loading…"
 }
