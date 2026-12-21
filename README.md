@@ -13,6 +13,7 @@ Web app that lets potential clients build a quote for digital services (SEO, Ads
 |---|---|
 | 1 | Select one or more services and see the total update instantly |
 | 1 | Configure the Web service with pages and languages |
+| 1 | Help dialog explaining the price of pages and languages |
 | 1 | Price breakdown for each selected service |
 | 1 | Client form with validation and clear error messages |
 | 1 | Each budget gets a unique ID and its own detail page |
@@ -31,6 +32,9 @@ Web app that lets potential clients build a quote for digital services (SEO, Ads
 - Selected services shown with a border **and** a text change, not by colour alone
 - Full keyboard navigation and semantic HTML (`nav`, `main`, `article`, `dl`, `time`)
 - Mobile first, with breakpoints at `md` (768px) and `lg` (1024px)
+- Focus moves to the first invalid field after submitting the form
+- Help dialogs that close with Escape and return the focus to their button
+- Secondary pages are lazy loaded, so the first page loads faster
 
 ## Pricing rules
 
@@ -109,7 +113,7 @@ config (JSON) → utils (pure functions) → hooks (state) → pages → compone
 
 ## Testing
 
-- 51 tests across unit, component and integration levels.
+- 53 tests across unit, component and integration levels.
 - Scenarios are written in Gherkin in [`features/`](features) and each one maps to tests.
 - The price calculation was built with TDD: the tests were committed before the code.
 

@@ -47,7 +47,7 @@ See the [diagrams](03-diagrams.md) for the user flow, data model and architectur
 - **TDD** for the price calculation: the tests were written from the Gherkin examples and committed before the code.
 - Tests find elements by role and label, the same way a screen reader does, so they also check accessibility.
 
-Result: 51 tests passing.
+Result: 53 tests passing.
 
 ## Accessibility and responsive design
 

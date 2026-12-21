@@ -11,7 +11,7 @@ import type { Client } from "../types/budget";
 import { useNavigate } from "react-router";
 
 export default function HomePage() {
-  const navigate=useNavigate();
+  const navigate = useNavigate();
   const { selectedIds, webOptions, lines, total, toggleService, updateWebOption } = useBudgetCalculator();
 
   function handleRequest(client: Client) {
@@ -39,6 +39,7 @@ export default function HomePage() {
                   value={webOptions.pages}
                   min={WEB_PRICING.minPages}
                   onChange={(value) => updateWebOption("pages", value)}
+                  helpText={texts.help.pages.replace("{price}", String(WEB_PRICING.pricePerPage))}
                 />
                 <NumberStepper
                   id="web-languages"
@@ -46,6 +47,7 @@ export default function HomePage() {
                   value={webOptions.languages}
                   min={WEB_PRICING.minLanguages}
                   onChange={(value) => updateWebOption("languages", value)}
+                  helpText={texts.help.languages.replace("{price}", String(WEB_PRICING.pricePerLanguage))}
                 />
               </div>
             )}
