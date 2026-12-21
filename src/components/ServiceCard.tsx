@@ -26,6 +26,10 @@ export default function ServiceCard({ service, checked, onToggle, children }: Se
         </p>
 
         <div className="flex items-center gap-2">
+          <label htmlFor={checkboxId}>
+            {checked ? texts.services.added : texts.services.add}
+            <span className="sr-only"> {service.name}</span>
+          </label>
           <input
             id={checkboxId}
             type="checkbox"
@@ -33,10 +37,6 @@ export default function ServiceCard({ service, checked, onToggle, children }: Se
             onChange={() => onToggle(service.id)}
             className="size-5 accent-brand"
           />
-          <label htmlFor={checkboxId}>
-            {checked ? texts.services.added : texts.services.add}
-            <span className="sr-only"> {service.name}</span>
-          </label>
         </div>
       </div>
 
