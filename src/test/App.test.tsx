@@ -33,4 +33,16 @@ describe("App navigation", () => {
 
     expect(screen.getByRole("heading", { name: texts.notFound.title })).toBeInTheDocument();
   });
+    it("creates a budget and opens its detail page", async () => {
+      renderAt("/");
+
+      await userEvent.click(screen.getByRole("checkbox", { name: /seo/i }));
+      await userEvent.type(screen.getByLabelText(texts.form.name), "Ona Costa");
+      await userEvent.type(screen.getByLabelText(texts.form.phone), "666 666 666");
+      await userEvent.type(screen.getByLabelText(texts.form.email), "ona.costa@gmail.com");
+      await userEvent.click(screen.getByRole("button", { name: texts.form.submit }));
+
+      expect(screen.getByRole("heading", { name: texts.detail.title })).toBeInTheDocument();
+      expect(screen.getByText("Ona Costa")).toBeInTheDocument();
+    });
 });

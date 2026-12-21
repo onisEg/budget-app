@@ -1,6 +1,6 @@
 import type { Budget } from '../types/budget'
 
-const STORAGE_KEY = 'budget-app:budgets'
+export const STORAGE_KEY = 'budget-app:budgets'
 
 export function getBudgets(): Budget[] {
     try {

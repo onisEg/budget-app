@@ -54,4 +54,12 @@ describe("Home page budget calculator", () => {
 
     expect(screen.getByRole("button", { name: /decrease number of pages/i })).toBeDisabled();
   });
+      it("shows errors when the form is sent empty", async () => {
+        renderHomePage();
+
+        await userEvent.click(screen.getByRole("button", { name: texts.form.submit }));
+
+        expect(screen.getByText(texts.form.errors.nameRequired)).toBeInTheDocument();
+        expect(screen.getByRole("alert")).toHaveTextContent(texts.form.errors.noServices);
+      });
 });
